@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}My leave{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-title">Hello, {{ user.full_name.split(' ')[0] }}</h1>
+  <p class="page-sub">Request time off and follow each request until it is decided.</p>
+</header>
+
+<section class="summary-strip" id="summary" aria-label="My leave summary">
+  <div class="summary-item"><span class="summary-num" data-key="Pending">–</span><span class="summary-label">Waiting for a decision</span></div>
+  <div class="summary-item"><span class="summary-num" data-key="Approved">–</span><span class="summary-label">Approved</span></div>
+  <div class="summary-item"><span class="summary-num" data-key="Rejected">–</span><span class="summary-label">Rejected</span></div>
+  <div class="summary-item"><span class="summary-num" data-key="approved_days">–</span><span class="summary-label">Approved days in total</span></div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="panel">
+      <h2 class="panel-title">New request</h2>
+      <div id="formAlert" class="alert d-none" role="alert"></div>
+      <form id="leaveForm" novalidate>
+        {% include "_leave_fields.html" %}
+        <button type="submit" class="btn btn-primary w-100" id="submitBtn">Submit request</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-8">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">My requests</h2>
+        <div class="d-flex gap-2 align-items-center">
+          <label for="statusFilter" class="visually-hidden">Filter by status</label>
+          <select id="statusFilter" class="form-select form-select-sm">
+            <option value="">All statuses</option>
+            <option>Pending</option><option>Approved</option><option>Rejected</option>
+          </select>
+          <span class="cache-indicator" id="cacheIndicator" title="Where the API served this list from"></span>
+        </div>
+      </div>
+      <div id="listLoading" class="loading-line d-none" role="status">Loading requests…</div>
+      <div id="listError" class="alert alert-danger d-none" role="alert"></div>
+      <ul class="request-list" id="requestList" aria-live="polite"></ul>
+      <p class="empty-note d-none" id="emptyNote">No requests yet. Use the form to submit your first one.</p>
+    </section>
+  </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editTitle" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="editForm" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="editTitle">Edit request</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="editAlert" class="alert alert-danger d-none" role="alert"></div>
+        <input type="hidden" name="id">
+        {% with prefix='edit_' %}{% include "_leave_fields.html" %}{% endwith %}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-link" data-bs-dismiss="modal">Keep as is</button>
+        <button type="submit" class="btn btn-primary" id="saveEditBtn">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/employee.js') }}"></script>{% endblock %}

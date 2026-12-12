@@ -1,0 +1,26 @@
+{% set p = prefix or '' %}
+<div class="mb-3">
+  <label for="{{ p }}leave_type" class="form-label">Leave type</label>
+  <select class="form-select" id="{{ p }}leave_type" name="leave_type" required>
+    <option value="">Choose a type</option>
+    <option>Casual</option><option>Sick</option><option>Earned</option><option>Unpaid</option>
+  </select>
+  <div class="invalid-feedback"></div>
+</div>
+<div class="row g-2 mb-3">
+  <div class="col-6">
+    <label for="{{ p }}start_date" class="form-label">First day</label>
+    <input type="date" class="form-control" id="{{ p }}start_date" name="start_date" required>
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-6">
+    <label for="{{ p }}end_date" class="form-label">Last day</label>
+    <input type="date" class="form-control" id="{{ p }}end_date" name="end_date" required>
+    <div class="invalid-feedback"></div>
+  </div>
+</div>
+<div class="mb-3">
+  <label for="{{ p }}reason" class="form-label">Reason</label>
+  <textarea class="form-control" id="{{ p }}reason" name="reason" rows="3" maxlength="500" required></textarea>
+  <div class="invalid-feedback"></div>
+</div>

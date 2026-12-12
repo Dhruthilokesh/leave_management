@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}All requests{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-title">Leave requests across the organisation</h1>
+  <p class="page-sub">Decide pending requests. Decisions are final once saved.</p>
+</header>
+
+<section class="summary-strip" id="summary" aria-label="Organisation summary">
+  <div class="summary-item"><span class="summary-num" data-key="Pending">–</span><span class="summary-label">Waiting for you</span></div>
+  <div class="summary-item"><span class="summary-num" data-key="Approved">–</span><span class="summary-label">Approved</span></div>
+  <div class="summary-item"><span class="summary-num" data-key="Rejected">–</span><span class="summary-label">Rejected</span></div>
+  <div class="summary-item"><span class="summary-num" data-key="total">–</span><span class="summary-label">All requests</span></div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Requests</h2>
+        <span class="cache-indicator" id="cacheIndicator" title="Where the API served this list from"></span>
+      </div>
+      <form id="filterForm" class="filter-row" novalidate>
+        <div>
+          <label for="f_status" class="form-label">Status</label>
+          <select id="f_status" name="status" class="form-select form-select-sm">
+            <option value="">All</option><option selected>Pending</option><option>Approved</option><option>Rejected</option>
+          </select>
+        </div>
+        <div>
+          <label for="f_employee" class="form-label">Employee</label>
+          <select id="f_employee" name="employee_id" class="form-select form-select-sm"><option value="">Everyone</option></select>
+        </div>
+        <div>
+          <label for="f_from" class="form-label">From</label>
+          <input type="date" id="f_from" name="from_date" class="form-control form-control-sm">
+        </div>
+        <div>
+          <label for="f_to" class="form-label">To</label>
+          <input type="date" id="f_to" name="to_date" class="form-control form-control-sm">
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-sm btn-primary" id="applyFilters">Apply</button>
+          <button type="button" class="btn btn-sm btn-link" id="clearFilters">Clear</button>
+        </div>
+      </form>
+      <div id="listLoading" class="loading-line d-none" role="status">Loading requests…</div>
+      <div id="listError" class="alert alert-danger d-none" role="alert"></div>
+      <ul class="request-list" id="requestList" aria-live="polite"></ul>
+      <p class="empty-note d-none" id="emptyNote">No requests match these filters.</p>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="panel">
+      <h2 class="panel-title">Employees</h2>
+      <ul class="people-list" id="employeeList"></ul>
+    </section>
+  </div>
+</div>
+
+<div class="modal fade" id="decisionModal" tabindex="-1" aria-labelledby="decisionTitle" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="decisionTitle">Decide request</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <dl class="decision-facts" id="decisionFacts"></dl>
+        <div id="decisionAlert" class="alert alert-danger d-none" role="alert"></div>
+        <label for="adminComment" class="form-label">Comment for the employee (optional)</label>
+        <textarea id="adminComment" class="form-control" rows="3" maxlength="500"></textarea>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" data-decision="Rejected">Reject</button>
+        <button type="button" class="btn btn-success" data-decision="Approved">Approve</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="historyTitle">Request history</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="historyLoading" class="loading-line" role="status">Loading history…</div>
+        <ul class="request-list" id="historyList"></ul>
+        <p class="empty-note d-none" id="historyEmpty">This employee has not requested leave yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block main_class %}login-wrap{% endblock %}
+{% block content %}
+<section class="login-card" aria-labelledby="loginTitle">
+  <div class="login-calendar" aria-hidden="true">
+    <span class="cal-month">Leave</span>
+    <span class="cal-day">Desk</span>
+  </div>
+  <h1 id="loginTitle" class="page-title">Log in to request and track leave</h1>
+  {% if notice %}<div class="alert alert-info" role="status">{{ notice }}</div>{% endif %}
+  <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+  <form id="loginForm" novalidate>
+    <div class="mb-3">
+      <label for="email" class="form-label">Work email</label>
+      <input type="email" class="form-control" id="email" name="email" autocomplete="username" required maxlength="255">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="mb-4">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required maxlength="128">
+      <div class="invalid-feedback"></div>
+    </div>
+    <button type="submit" class="btn btn-primary w-100" id="loginBtn">Log in</button>
+  </form>
+  <p class="login-foot">Forgot your password? Ask your administrator to reset it.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/login.js') }}"></script>{% endblock %}
