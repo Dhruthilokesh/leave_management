@@ -1,0 +1,3 @@
+# One combined environment for running BOTH apps and the full test-suite from the root.
+-r api_app/requirements.txt
+-r client_app/requirements.txt

@@ -1,0 +1,27 @@
+# Environments & secrets
+.venv/
+venv/
+env/
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime data (databases, sessions, logs)
+instance/
+*.db
+*.sqlite3
+logs/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
